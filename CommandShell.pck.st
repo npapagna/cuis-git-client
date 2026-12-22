@@ -262,10 +262,10 @@ TtyPluggableTextController class
 	instanceVariableNames: ''!
 
 
-!CuisShellWindow commentStamp: '<historical>' prior: 0!
+!CuisShellWindow commentStamp: '<historical>'!
 I am a simple teletype shell session morph, providing a view on an instance of CommandShell.!
 
-!CommandShell commentStamp: '<historical>' prior: 0!
+!CommandShell commentStamp: '<historical>'!
 I am a command shell, similar to /bin/sh, with a simple command line user interface. I collaborate with process proxies to provide command execution, and I provide a limited set of built in commands similar to those in /bin/sh. My built in commands are implemented in Smalltalk, and any other commands are passed to process proxies to be executed either internally as Smalltalk "doIt" expressions, or externally as commands passed to the external operating system. I am similar to a TranscriptStream (some methods are copied directly from TranscriptStream), but I also know how to accept lines of command input, parse them, and hand them off to process proxies for execution.
 
 Three types of commands may be executed from a CommandShell: internal "builtin" commands implemented in Smalltalk; internal Smalltalk "doIt" commands; and external commands. Internal commands (builtin commands or doIt commands) may be freely mixed with external operating system commands in a command pipeline. See CommandShell class>>commandProcessing for more information.
@@ -294,13 +294,13 @@ Limitations include:
 Race conditions are possible for certain command pipelines. See CommandShell class>>raceConditions for more information.
 !
 
-!CrLfFileEditor commentStamp: '<historical>' prior: 0!
+!CrLfFileEditor commentStamp: '<historical>'!
 I provide an editor on a single file. I attempt to avoid changing the line termination character convention when writing my text back to a file.
 
 Bug: On older Squeak systems which do not support FilesStream>>truncate, file permissions may be lost when a file is rewritten at a shorter length.
 !
 
-!PipeJunction commentStamp: '<historical>' prior: 0!
+!PipeJunction commentStamp: '<historical>'!
 I am a connector junction for input, output, and error pipelines. I obtain input from an input pipeline and, after possibly performing some kind of operation on the input objects, I send output to an output pipeline. I may also append objects onto an error pipeline.
 
 My subclasses implement the operations on the objects which pass through a pipe junction.
@@ -308,19 +308,19 @@ My subclasses implement the operations on the objects which pass through a pipe 
 In general, input pipes are connected to output pipes in a serial fashion, and error pipelines are shared by one or more instances of my subclasses.
 !
 
-!PipeableEvaluator commentStamp: 'dtl 2/1/2003 16:56' prior: 0!
+!PipeableEvaluator commentStamp: 'dtl 2/1/2003 16:56'!
 I evaluate Smalltalk expressions, taking input from my pipeToInput, and print the results of the evaluation on my pipeFromOutput. I may append error messages to my errorPipelineStream. I provide a framework for pipelines of expressions, possibly combined in the same pipeline with ExternalOSProcess proxies executing external operating system commands.
 
 My evaluationBlock may be supplied directly, or can be compiled from an expression string. If compiled from an expression string, the names 'stdin', 'stdout', 'stderr', and 'args' are used to refer to the input stream, output stream, error stream, and an array of arguments. If any of these names are used in the expression string, then the evaluation block will be compiled in such as way as to connect these names with their corresponding streams or argument array.
 !
 
-!ExpressionEvaluator commentStamp: 'dtl 2/1/2003 16:58' prior: 0!
+!ExpressionEvaluator commentStamp: 'dtl 2/1/2003 16:58'!
 I provide a context in which a Smalltalk expression can be evaluated as an element of a command pipeline.!
 
-!ShellBuiltinEvaluator commentStamp: 'dtl 2/1/2003 17:47' prior: 0!
+!ShellBuiltinEvaluator commentStamp: 'dtl 2/1/2003 17:47'!
 I provide the context in which a ShellBuiltin is evaluated as an element of a command pipeline.!
 
-!PipeableOSProcess commentStamp: '<historical>' prior: 0!
+!PipeableOSProcess commentStamp: '<historical>'!
 I am a connector junction for input, output, and error pipelines. I collaborate with a process proxy to evaluate an internal or external process, and to move objects through the pipelines as the proxy is evaluated.
 
 From Smalltalk, you can write to my pipeToInput, and read from my pipeFromOutput and pipeFromError streams. I implement simple streaming protocol as a convenience for reading and writing these pipe streams. I support command pipelines with the #| message, with the pipeFromOutput of one instance connected to the pipeToInput of the next instance, and a shared errorPipelineStream collecting error output text for the command pipeline.
@@ -329,46 +329,46 @@ All reading and writing should be done with the streaming protocol, rather than 
 
 Normal exit for the external process may not happen when expected. If the process is writing to the output pipe, it may block on write until enough of its data is read from the pipeFromOutput pipe, after which it will exit normally.!
 
-!ProxyPipeline commentStamp: 'dtl 12/13/2002 19:30' prior: 0!
+!ProxyPipeline commentStamp: 'dtl 12/13/2002 19:30'!
 A collection of connected PipeJunctions, representing external OS processes or internal evaluators. This class exists primarily to make the functioning of a collection of command pipelines, some of which may be evaluated as asynchronous "background" processes, easier to understand.
 
 Events triggered by my proxies are handled and forwarded in such a way that a client (such as a CommandShell) will receive events from a ProxyPipeline as if it were an individual PipeJunction.
 
 The user of a ProxyPipeline is responsible for closing the external resources associated with the proxies by sending either #closePipes or #finalize.!
 
-!CommandShellTranscript commentStamp: 'dtl 1/20/2007 09:11' prior: 0!
+!CommandShellTranscript commentStamp: 'dtl 1/20/2007 09:11'!
 CommandShellTranscript is a user interface for a ComandShell. It behaves like a simple teletype text terminal.!
 
-!InternalPipe commentStamp: '<historical>' prior: 0!
+!InternalPipe commentStamp: '<historical>'!
 I am a first-in, first-out queue with streaming behavior. I behave similarly to an OSPipe,
 but am implemented in the Smalltalk image rather than with external OS pipes. I can
 behave either as a blocking pipe or as a nonblocking pipe, similar to an OS pipe with
 its reader end set in blocking or nonblocking mode.!
 
-!CommandShellTestCase commentStamp: '<historical>' prior: 0!
+!CommandShellTestCase commentStamp: '<historical>'!
 Unit tests for CommandShell. This tests a reasonable range of command line inputs, verifying command execution and IO redirection for internal and external process proxies.
 
 Many of the tests can try to check for unclosed file handles. The #setUp method sets the value of checkFileHandleCount (true or false) to control this. In addition, the #runAll method can separately do a count of open file handles after running all the tests. Unfortunately, there are a couple of problems with this. First, the check makes use of the /proc filesystem on Linux, which will not be available (or may be implemented differently) on other systems. Second, for reasons which I do not quite understand, files may stay open (or perhaps just appear to stay open in the /proc filesystem) after Squeak has apparently closed them. This produces intermittent failures in the unit tests. For these reasons, I recommend running the file handle count checks once or twice to make sure things are working correctly, then turning the checks off in the #setUp method to avoid seeing intermittent errors later on. If anyone figures out what is going on here, please let me know. -dtl!
 
-!InternalPipeTestCase commentStamp: 'dtl 12/30/2001 17:05' prior: 0!
+!InternalPipeTestCase commentStamp: 'dtl 12/30/2001 17:05'!
 Test operation of InternalPipe in blocking and nonBlocking mode.!
 
-!PipeableOSProcessTestCase commentStamp: 'dtl 5/21/2009 23:23' prior: 0!
+!PipeableOSProcessTestCase commentStamp: 'dtl 5/21/2009 23:23'!
 Tests for PipeableOSProcess. A PipeableOSProcess provides a proxy for an external OS process with stdin, stdout, and stderr pipes connected by the proxy to the external process.!
 
-!PipelineEventsTestCase commentStamp: 'dtl 4/26/2003 10:31' prior: 0!
+!PipelineEventsTestCase commentStamp: 'dtl 4/26/2003 10:31'!
 This test case does not directly correspond to a class. It tests the setup of events
 in the proxies and pipes of a ProxyPipeline constructed in cooperation with a
 CommandShell.
 !
 
-!ShellSyntaxTestCase commentStamp: '<historical>' prior: 0!
+!ShellSyntaxTestCase commentStamp: '<historical>'!
 Unit tests for ShellSyntax. Conditional tests are needed for Windows and other platforms, so not all tests are effective on all platforms. Unix is the development platform, and many of the tests are specific to a Unix file system environment.!
 
-!ShellWindowMorph commentStamp: '<historical>' prior: 0!
+!ShellWindowMorph commentStamp: '<historical>'!
 I am a simple teletype shell session morph, providing a view on an instance of CommandShell.!
 
-!ShellSyntax commentStamp: 'dtl 9/7/2009 12:36' prior: 0!
+!ShellSyntax commentStamp: 'dtl 9/7/2009 12:36'!
 My instances implement parsing of strings in a manner similar to a simple Unix command shell. I provide path name expansion in the context of an external file system, and support the syntax required for IO redirection. All file name globbing and PATH searching are implemented in Smalltalk rather than in C library functions or an external command shell.
 
 Most of my syntax is applicable for any operating system. Where needed, platform specific methods are in my "platform dependent" category. Currently, Unix and Windows are supported, and other platforms have not been tested. The primary difference between Unix and Windows support is that device names (such as 'C:') are used in Windows path strings. Separate current working directory strings are maintained for all Windows device names. For Unix, a single current working directory path is used. On Windows, this permits the CommandShell 'cd' command to support changing directories to another device without losing track of the current working directory for the previous device.
@@ -376,7 +376,7 @@ Most of my syntax is applicable for any operating system. Where needed, platform
 Command pipeline syntax is not supported here. See CommandShell for the implementation of command pipelines.
 !
 
-!ShellBuiltin commentStamp: 'dtl 2/1/2003 12:25' prior: 0!
+!ShellBuiltin commentStamp: 'dtl 2/1/2003 12:25'!
 A shell builtin command, intended to be invoked by a CommandShell.
 
 A builtin command consists of:
@@ -402,7 +402,7 @@ to be interpreted as follows:
 	- Sixth parameter: An array of optional command arguments.
 !
 
-!RemoteTask commentStamp: 'dtl 2/19/2018 19:18' prior: 0!
+!RemoteTask commentStamp: 'dtl 2/19/2018 19:18'!
 A RemoteTask represents a block (or any object responding to #value) to be evaluated in a headless Squeak child process. The results of evaluating the block are returned to the sender through a reference stream on an OS pipe. Asynchronous event notification may be used to signal completion of remote processing.
 
 The block is evaluated in a remote headless image beginning with a clone of the sender image at the time of the message send. All side effects of evaluating the task block are localized to the remote image, and have no effect on the sending image. The result object may be an object of any complexity, such as a dictionary or array of result values.
@@ -423,7 +423,7 @@ Examples:
 
 !
 
-!ExternalCommandShell commentStamp: '<historical>' prior: 0!
+!ExternalCommandShell commentStamp: '<historical>'!
 On some platforms it is possible to use OSProcess to read and write the standard input, output and error streams. In that case, ExternalCommandShell allows Squeak to be used as a traditional text mode command shell.
 
 When used in a headless Squeak image, ExternalCommandShell behaves like a traditional Unix command shell, except that it has the ability to evaluate Smalltalk expressions as well as other programs and commands. On a Unix system running a Squeak shell in a headless image, the Smalltalk display can be opened by entering the command "UnixProcess recapitate" at the Squeak shell prompt.
@@ -431,13 +431,13 @@ When used in a headless Squeak image, ExternalCommandShell behaves like a tradit
 ExternalCommandShell has one instance, which is accessible as "ExternalCommandShell inSmalltalk". The shell can be stopped with "ExternalCommandShell stop" and restarted with "ExternalCommandShell start". If the shell is running when Squeak is shut down, it will be automatically be restarted when the image is restarted.
 !
 
-!TtyTextMorphForEditView commentStamp: 'dtl 5/2/2020 10:03' prior: 0!
+!TtyTextMorphForEditView commentStamp: 'dtl 5/2/2020 10:03'!
 I add a keyboard hook to a TextMorphForEditView to allow filtering of keystrokes for a simple tty terminal emulator. This class in no longer required for recent Squeak, but older versions such as Squeak 3.8 require it.!
 
-!ShellWindowView commentStamp: '<historical>' prior: 0!
+!ShellWindowView commentStamp: '<historical>'!
 I am a simple teletype shell session view, providing a view on an instance of CommandShell.!
 
-!TtyPluggableTextController commentStamp: '<historical>' prior: 0!
+!TtyPluggableTextController commentStamp: '<historical>'!
 I add keyboard hooks to a PluggableTextController to allow filtering of keystrokes for a simple tty terminal emulator.!
 
 !CommandShell class methodsFor: 'system startup' stamp: 'dtl 7/12/2002 19:26'!
